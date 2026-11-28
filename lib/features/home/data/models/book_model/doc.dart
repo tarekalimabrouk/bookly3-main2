@@ -20,8 +20,14 @@ class Doc extends Equatable {
   final List<String>? iaCollection;
   final String? lendingEditionS;
   final String? lendingIdentifierS;
+  
+  final double? ratingsAverage;
+final int? ratingsCount;
 
   const Doc({
+this.ratingsAverage,
+this.ratingsCount,
+
     this.authorKey,
     this.authorName,
     this.coverEditionKey,
@@ -71,6 +77,9 @@ class Doc extends Equatable {
             .toList(),
         lendingEditionS: json['lending_edition_s'] as String?,
         lendingIdentifierS: json['lending_identifier_s'] as String?,
+    
+    ratingsAverage: (json['ratings_average'] as num?)?.toDouble(),
+ratingsCount: json['ratings_count'] as int?,
       );
 
   Map<String, dynamic> toJson() => {
@@ -92,6 +101,10 @@ class Doc extends Equatable {
         'ia_collection': iaCollection,
         'lending_edition_s': lendingEditionS,
         'lending_identifier_s': lendingIdentifierS,
+
+    'ratings_average': ratingsAverage,
+'ratings_count': ratingsCount,
+    
       };
 
   @override
@@ -114,5 +127,8 @@ class Doc extends Equatable {
         iaCollection,
         lendingEditionS,
         lendingIdentifierS,
+
+        ratingsAverage,
+ratingsCount,
       ];
 }

@@ -1,3 +1,4 @@
+
 import 'package:bookly/core/errors/failures.dart';
 import 'package:bookly/core/utils/api_service.dart';
 import 'package:bookly/features/home/data/models/book_model/book_model.dart';
@@ -15,7 +16,8 @@ class HomeRepoImpl implements HomeRepo {
   Future<Either<Failure, List<Doc>>> fetchFeaturedBooks() async {
     try {
       var data = await apiService.get(
-        endPoint: 'search.json?q=flutter&limit=10',
+        endPoint:
+            'search.json?q=flutter&limit=10&fields=key,title,author_name,cover_i,first_publish_year,ratings_average,ratings_count',
       );
 
       BookModel bookModel = BookModel.fromJson(data);
@@ -25,11 +27,7 @@ class HomeRepoImpl implements HomeRepo {
       if (e is DioException) {
         return Left(ServerFailure.fromDioError(e));
       }
-      return left(
-        ServerFailure(
-          e.toString(),
-        ),
-      );
+      return Left(ServerFailure(e.toString()));
     }
   }
 
@@ -37,7 +35,8 @@ class HomeRepoImpl implements HomeRepo {
   Future<Either<Failure, List<Doc>>> fetchNewsetBooks() async {
     try {
       var data = await apiService.get(
-        endPoint: 'search.json?q=subject:programming&limit=10',
+        endPoint:
+            'search.json?q=subject:programming&limit=10&fields=key,title,author_name,cover_i,first_publish_year,ratings_average,ratings_count',
       );
 
       BookModel bookModel = BookModel.fromJson(data);

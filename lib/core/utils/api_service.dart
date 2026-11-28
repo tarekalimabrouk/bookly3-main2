@@ -15,4 +15,12 @@ class ApiService {
 
     return response.data;
   }
+
+  Future<Map<String, dynamic>> getRatings({
+    required String workId,
+  }) async {
+    var response = await dio.get('${_baseUrl}works/$workId/ratings.json');
+
+    return response.data;
+  }
 }

@@ -3,6 +3,7 @@ import 'package:bookly/features/home/presentation/views/book__details_view.dart'
 import 'package:bookly/features/home/presentation/views/home_view.dart';
 import 'package:bookly/features/search/search_view.dart';
 import 'package:go_router/go_router.dart';
+import 'package:bookly/features/home/data/models/book_model/doc.dart';
 abstract class AppRouter {
 
  static const kHomeView='/homeView';
@@ -24,7 +25,10 @@ GoRoute(
   ),
  GoRoute(
   path: kBookDetailsView,
-  builder: (context, state) => const BookDetilsView(),
+  builder: (context, state) {
+    final book = state.extra as Doc;
+    return BookDetilsView(book: book);
+  },
 ),
 ]);
 }
