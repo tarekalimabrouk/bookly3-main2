@@ -1,4 +1,3 @@
-
 import 'package:bookly/core/errors/failures.dart';
 import 'package:bookly/core/utils/api_service.dart';
 import 'package:bookly/features/home/data/models/book_model/book_model.dart';
@@ -36,12 +35,16 @@ class HomeRepoImpl implements HomeRepo {
     try {
       var data = await apiService.get(
         endPoint:
-            'search.json?q=subject:programming&limit=10&fields=key,title,author_name,cover_i,first_publish_year,ratings_average,ratings_count',
+            'search.json?q=subject:programming&sort=new&limit=20&fields=key,title,author_name,cover_i,first_publish_year,ratings_average,ratings_count',
       );
 
       BookModel bookModel = BookModel.fromJson(data);
 
-      return Right(bookModel.docs ?? []);
+      var books = bookModel.docs ?? [];
+
+     
+
+      return Right(books);
     } catch (e) {
       if (e is DioException) {
         return Left(ServerFailure.fromDioError(e));

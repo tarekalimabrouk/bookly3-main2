@@ -6,8 +6,11 @@ class CustomErrorWidgets extends StatelessWidget {
   final String errMessage;
   @override
   Widget build(BuildContext context) {
-    return Text(
-      errMessage,style: Styles.textSyle18,
+    return Center(
+      child: Text(
+        errMessage,style: Styles.textSyle18,
+        textAlign:TextAlign.center ,
+      ),
     );
   }
 }
