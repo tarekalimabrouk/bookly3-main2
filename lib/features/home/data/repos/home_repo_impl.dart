@@ -42,14 +42,43 @@ class HomeRepoImpl implements HomeRepo {
 
       var books = bookModel.docs ?? [];
 
-     
-
       return Right(books);
     } catch (e) {
       if (e is DioException) {
         return Left(ServerFailure.fromDioError(e));
       }
       return Left(ServerFailure('Unexpected Error, Please try again'));
+    }
+  }
+
+
+  @override
+  Future<Either<Failure, List<Doc>>> fetchSimilarBooks({
+    required String category,
+  }) async {
+    try {
+      var query = Uri(
+        queryParameters: {
+          'q': 'subject:$category',
+          'sort': 'new',
+          'limit': '10',
+          'fields':
+              'key,title,author_name,cover_i,first_publish_year,ratings_average,ratings_count',
+        },
+      ).query;
+
+      var data = await apiService.get(
+        endPoint: 'search.json?$query',
+      );
+
+      BookModel bookModel = BookModel.fromJson(data);
+
+      return Right(bookModel.docs ?? []);
+    } catch (e) {
+      if (e is DioException) {
+        return Left(ServerFailure.fromDioError(e));
+      }
+      return Left(ServerFailure(e.toString()));
     }
   }
 }

@@ -7,4 +7,6 @@ abstract class HomeRepo {
   Future<Either<Failure, List<Doc>>> fetchNewsetBooks();
 
   Future<Either<Failure, List<Doc>>> fetchFeaturedBooks();
+  Future<Either<Failure, List<Doc>>> fetchSimilarBooks({required String category});
+
 }
