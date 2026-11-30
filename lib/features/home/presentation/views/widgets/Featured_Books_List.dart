@@ -16,14 +16,10 @@ class FeaturedBooksListView extends StatelessWidget {
     return BlocBuilder<FeaturedBooksCubit, FeaturedBooksState>(
       builder: (context, state) {
         if (state is FeaturedBooksSuccess) {
-          final booksWithImages = state.books
-              .where((book) => book.coverI != null)
-              .toList();
-
           return SizedBox(
             height: MediaQuery.of(context).size.height * .3,
             child: ListView.builder(
-              itemCount: booksWithImages.length,
+              itemCount: state.books.length,
               physics: const BouncingScrollPhysics(),
               scrollDirection: Axis.horizontal,
               itemBuilder: (context, index) {
@@ -31,14 +27,15 @@ class FeaturedBooksListView extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 8),
                   child: GestureDetector(
                     onTap: () {
-                       GoRouter.of(context).push(
-    AppRouter.kBookDetailsView,
-    extra:state.books[index],
-  );
+                      GoRouter.of(context).push(
+                        AppRouter.kBookDetailsView,
+                        extra: state.books[index],
+                      );
                     },
                     child: CustomBookImage(
-                      imageUrl:
-                          'https://covers.openlibrary.org/b/id/${booksWithImages[index].coverI}-L.jpg',
+                      imageUrl: state.books[index].coverI != null
+                          ? 'https://covers.openlibrary.org/b/id/${state.books[index].coverI}-L.jpg'
+                          : null,
                     ),
                   ),
                 );

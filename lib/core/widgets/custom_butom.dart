@@ -6,18 +6,19 @@ class CustomButon extends StatelessWidget {
       {super.key,
       required this.backgroundColor,
       required this.textColor,
-      this.borderRadius, required this.text,  this.fontSized});
+      this.borderRadius, required this.text,  this.fontSized,this.onPressd});
   final Color backgroundColor;
   final Color textColor;
   final BorderRadius? borderRadius;
   final String text;
   final double? fontSized;
+  final void Function()? onPressd;
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: 48,
       child: TextButton(
-        onPressed: () {},
+         onPressed: onPressd,
         style: TextButton.styleFrom(
           backgroundColor: backgroundColor,
           shape: RoundedRectangleBorder(

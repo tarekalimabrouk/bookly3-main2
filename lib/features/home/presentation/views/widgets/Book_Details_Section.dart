@@ -88,7 +88,7 @@ class BookDetailsSection extends StatelessWidget {
           count: book.ratingsCount ?? 0,
         ),
         const SizedBox(height: 37),
-        const BookAction(),
+        BookAction(bookModel: book),
       ],
     );
   }
