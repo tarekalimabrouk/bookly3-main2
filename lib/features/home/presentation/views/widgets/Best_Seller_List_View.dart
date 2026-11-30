@@ -1,3 +1,4 @@
+
 import 'package:bookly/core/widgets/custom_error_widgets.dart';
 import 'package:bookly/core/widgets/custom_loading_indicator.dart';
 import 'package:bookly/features/home/presentation/manger/Newset%20Books%20Cubit/newset_books_cubit.dart';
@@ -13,19 +14,16 @@ class BestSellerListView extends StatelessWidget {
     return BlocBuilder<NewsetBooksCubit, NewsetBooksState>(
       builder: (context, state) {
         if (state is NewsetBooksSucces) {
-          final booksWithImages =
-              state.books.where((book) => book.coverI != null).toList();
-
           return ListView.builder(
             padding: EdgeInsets.zero,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: booksWithImages.length,
+            itemCount: state.books.length,
             itemBuilder: (context, index) {
               return Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 child: BookListViewItem(
-                  bookModel: booksWithImages[index],
+                  bookModel: state.books[index],
                 ),
               );
             },
@@ -39,3 +37,4 @@ class BestSellerListView extends StatelessWidget {
     );
   }
 }
+

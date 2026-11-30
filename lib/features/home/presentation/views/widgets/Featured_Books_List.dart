@@ -1,10 +1,12 @@
 
+import 'package:bookly/core/utils/app_router.dart';
 import 'package:bookly/core/widgets/custom_error_widgets.dart';
 import 'package:bookly/core/widgets/custom_loading_indicator.dart';
 import 'package:bookly/features/home/presentation/manger/featured books cubit/featured_books_cubit.dart';
 import 'package:bookly/features/home/presentation/views/widgets/Custom_List_View_Item.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class FeaturedBooksListView extends StatelessWidget {
   const FeaturedBooksListView({super.key});
@@ -27,9 +29,17 @@ class FeaturedBooksListView extends StatelessWidget {
               itemBuilder: (context, index) {
                 return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: CustomBookImage(
-                    imageUrl:
-                        'https://covers.openlibrary.org/b/id/${booksWithImages[index].coverI}-L.jpg',
+                  child: GestureDetector(
+                    onTap: () {
+                       GoRouter.of(context).push(
+    AppRouter.kBookDetailsView,
+    extra:state.books[index],
+  );
+                    },
+                    child: CustomBookImage(
+                      imageUrl:
+                          'https://covers.openlibrary.org/b/id/${booksWithImages[index].coverI}-L.jpg',
+                    ),
                   ),
                 );
               },

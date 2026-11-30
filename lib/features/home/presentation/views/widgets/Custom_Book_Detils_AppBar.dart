@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class CustomBookDetilsAppBar extends StatelessWidget {
   const CustomBookDetilsAppBar({super.key});
@@ -10,7 +10,9 @@ class CustomBookDetilsAppBar extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         IconButton(
-          onPressed: () {},
+          onPressed: () {
+            GoRouter.of(context).pop();
+          },
           icon: Icon(Icons.close),
         ),
         IconButton(

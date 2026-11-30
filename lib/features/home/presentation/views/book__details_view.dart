@@ -19,15 +19,15 @@ class BookDetilsView extends StatefulWidget {
 
 class _BookDetilsViewState extends State<BookDetilsView> {
   @override
-  @override
-@override
-void initState() {
-  super.initState();
+  void initState() {
+    super.initState();
 
-  BlocProvider.of<SimilarBooksCubit>(context).fectchSimilarBooks(
-    category: widget.book.subject?.first ?? 'programming',
-  );
-}
+    BlocProvider.of<SimilarBooksCubit>(context).fectchSimilarBooks(
+      category: widget.book.subject?.first ?? 'programming',
+    );
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
