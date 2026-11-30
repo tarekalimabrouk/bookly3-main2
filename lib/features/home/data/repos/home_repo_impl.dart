@@ -1,3 +1,4 @@
+
 import 'package:bookly/core/errors/failures.dart';
 import 'package:bookly/core/utils/api_service.dart';
 import 'package:bookly/features/home/data/models/book_model/book_model.dart';
@@ -16,7 +17,7 @@ class HomeRepoImpl implements HomeRepo {
     try {
       var data = await apiService.get(
         endPoint:
-            'search.json?q=flutter&limit=10&fields=key,title,author_name,cover_i,first_publish_year,ratings_average,ratings_count',
+            'search.json?q=flutter&limit=10&fields=key,title,author_name,cover_i,first_publish_year,ratings_average,ratings_count,subject',
       );
 
       BookModel bookModel = BookModel.fromJson(data);
@@ -35,7 +36,7 @@ class HomeRepoImpl implements HomeRepo {
     try {
       var data = await apiService.get(
         endPoint:
-            'search.json?q=subject:programming&sort=new&limit=20&fields=key,title,author_name,cover_i,first_publish_year,ratings_average,ratings_count',
+            'search.json?q=subject:programming&sort=new&limit=20&fields=key,title,author_name,cover_i,first_publish_year,ratings_average,ratings_count,subject',
       );
 
       BookModel bookModel = BookModel.fromJson(data);
@@ -51,7 +52,6 @@ class HomeRepoImpl implements HomeRepo {
     }
   }
 
-
   @override
   Future<Either<Failure, List<Doc>>> fetchSimilarBooks({
     required String category,
@@ -63,7 +63,7 @@ class HomeRepoImpl implements HomeRepo {
           'sort': 'new',
           'limit': '10',
           'fields':
-              'key,title,author_name,cover_i,first_publish_year,ratings_average,ratings_count',
+              'key,title,author_name,cover_i,first_publish_year,ratings_average,ratings_count,subject',
         },
       ).query;
 

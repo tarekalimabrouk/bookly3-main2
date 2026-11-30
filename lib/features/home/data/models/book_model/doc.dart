@@ -23,11 +23,11 @@ class Doc extends Equatable {
   
   final double? ratingsAverage;
 final int? ratingsCount;
-
+final List<String>? subject;
   const Doc({
 this.ratingsAverage,
 this.ratingsCount,
-
+this.subject,
     this.authorKey,
     this.authorName,
     this.coverEditionKey,
@@ -80,6 +80,9 @@ this.ratingsCount,
     
     ratingsAverage: (json['ratings_average'] as num?)?.toDouble(),
 ratingsCount: json['ratings_count'] as int?,
+subject: (json['subject'] as List?)
+    ?.map((e) => e.toString())
+    .toList(),
       );
 
   Map<String, dynamic> toJson() => {
@@ -104,7 +107,7 @@ ratingsCount: json['ratings_count'] as int?,
 
     'ratings_average': ratingsAverage,
 'ratings_count': ratingsCount,
-    
+    'subject': subject,
       };
 
   @override
@@ -130,5 +133,6 @@ ratingsCount: json['ratings_count'] as int?,
 
         ratingsAverage,
 ratingsCount,
+subject,
       ];
 }

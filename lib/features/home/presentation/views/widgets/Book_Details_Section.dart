@@ -23,10 +23,44 @@ class BookDetailsSection extends StatelessWidget {
       children: [
         Padding(
           padding: EdgeInsets.symmetric(horizontal: width * .17),
-          child: CustomBookImage(
-            imageUrl:
-                'https://covers.openlibrary.org/b/id/${book.coverI}-L.jpg',
-          ),
+          child: book.coverI != null
+              ? CustomBookImage(
+                  imageUrl:
+                      'https://covers.openlibrary.org/b/id/${book.coverI}-L.jpg',
+                )
+              : Container(
+                  height: 200,
+                  width: 130,
+                  decoration: BoxDecoration(
+                    color: const Color(0xff27213A),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(
+                        Icons.menu_book_rounded,
+                        size: 65,
+                        color: Colors.white70,
+                      ),
+                      const SizedBox(height: 15),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: Text(
+                          book.title ?? 'Unknown Title',
+                          textAlign: TextAlign.center,
+                          maxLines: 3,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
         ),
         const SizedBox(height: 43),
         Text(
