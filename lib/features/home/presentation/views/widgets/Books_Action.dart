@@ -1,10 +1,10 @@
 
 import 'package:bookly/core/utils/api_service.dart';
+import 'package:bookly/core/utils/function/custom_snak_bar.dart';
 import 'package:bookly/core/utils/service_locator.dart';
 import 'package:bookly/core/widgets/custom_butom.dart';
 import 'package:bookly/features/home/data/models/book_model/doc.dart';
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class BookAction extends StatelessWidget {
   const BookAction({
@@ -33,60 +33,58 @@ class BookAction extends StatelessWidget {
           ),
           Expanded(
             child: CustomButon(
-     onPressd: () async {
-  debugPrint('Free Preview Button Pressed');
+              onPressd: () async {
+                debugPrint('Free Preview Button Pressed');
 
-  try {
-    final apiService = getIt.get<ApiService>();
+                try {
+                  final apiService = getIt.get<ApiService>();
 
-    final workId = bookModel.key!.replaceFirst('/works/', '');
+                  final workId =
+                      bookModel.key!.replaceFirst('/works/', '');
 
-    final editions = await apiService.getBookEditions(
-      workId: workId,
-    );
+                  final editions = await apiService.getBookEditions(
+                    workId: workId,
+                  );
 
-    final entries = editions['entries'] as List?;
+                  final entries = editions['entries'] as List?;
 
-    String? previewUrl;
+                  String? previewUrl;
 
-    if (entries != null) {
-      for (var edition in entries) {
-        final key = edition['key'] as String?;
+                  if (entries != null) {
+                    for (var edition in entries) {
+                      final key = edition['key'] as String?;
 
-        if (key == null) continue;
+                      if (key == null) continue;
 
-        final editionId = key.replaceFirst('/books/', '');
+                      final editionId =
+                          key.replaceFirst('/books/', '');
 
-        previewUrl = await apiService.getFreePreviewUrl(
-          editionId: editionId,
-        );
+                      previewUrl = await apiService.getFreePreviewUrl(
+                        editionId: editionId,
+                      );
 
-        if (previewUrl != null) {
-          break;
-        }
-      }
-    }
+                      if (previewUrl != null) {
+                        break;
+                      }
+                    }
+                  }
 
-    previewUrl ??= 'https://openlibrary.org${bookModel.key}';
+                  previewUrl ??=
+                      'https://openlibrary.org${bookModel.key}';
 
-    final uri = Uri.parse(previewUrl);
+                  await launchCustomUrl(context, previewUrl);
+                } catch (e) {
+                  debugPrint('Preview Error: $e');
 
-    await launchUrl(
-      uri,
-      mode: LaunchMode.externalApplication,
-    );
-  } catch (e) {
-    debugPrint('Preview Error: $e');
+                  if (!context.mounted) return;
 
-    if (!context.mounted) return;
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Unable to open book'),
-      ),
-    );
-  }
-},
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Unable to open book'),
+                    ),
+                  );
+                }
+              },
               fontSized: 13,
               text: 'Free Preview',
               backgroundColor: const Color(0xffEF8262),
